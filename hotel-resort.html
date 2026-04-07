@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Hotel &amp; Resort — Simpor Dog Resort · Kragujevac</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<link rel="stylesheet" href="style.css"/>
+<script src="script.js" defer></script>
+<style>
+.resort-ig-banner{background:var(--dark);padding:80px 64px;text-align:center;border-bottom:1px solid rgba(196,154,46,0.08)}
+.resort-ig-banner h3{font-family:"Cormorant Garamond",serif;font-size:clamp(26px,4vw,50px);font-weight:300;color:#fff;margin-bottom:14px}
+.resort-ig-banner h3 em{font-style:italic;color:var(--gold)}
+.resort-ig-banner p{font-size:14px;color:rgba(255,255,255,0.4);margin-bottom:36px;font-weight:300}
+.ig-btn{display:inline-flex;align-items:center;gap:12px;background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);color:#fff;text-decoration:none;padding:16px 36px;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;font-weight:600;transition:all 0.35s}
+.ig-btn:hover{opacity:0.85;transform:translateY(-2px);box-shadow:0 16px 48px rgba(131,58,180,0.3)}
+.amenities-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;margin-top:80px}
+.am-item{background:var(--white);padding:48px 44px;display:flex;gap:28px;align-items:flex-start;transition:all 0.3s;position:relative;overflow:hidden}
+.am-item::before{content:"";position:absolute;left:0;top:0;bottom:0;width:0;background:var(--gold);transition:width 0.4s}
+.am-item:hover::before{width:3px}
+.am-item:hover{box-shadow:0 12px 40px rgba(14,11,9,0.07);transform:translateX(3px)}
+.am-icon{width:52px;height:52px;flex-shrink:0;border:1px solid var(--sand);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:all 0.3s}
+.am-item:hover .am-icon{background:var(--gold);border-color:var(--gold)}
+.am-item:hover .am-icon svg{stroke:var(--dark)!important}
+.am-body h3{font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:400;color:var(--ink);margin-bottom:10px}
+.am-body p{font-size:13px;color:var(--warm-grey);line-height:1.8;font-weight:300}
+.rooms-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:60px}
+.room-card{background:var(--white);overflow:hidden;transition:transform 0.3s}
+.room-card:hover{transform:translateY(-4px);box-shadow:0 20px 60px rgba(14,11,9,0.1)}
+.room-img{height:220px;overflow:hidden}
+.room-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.6s}
+.room-card:hover .room-img img{transform:scale(1.06)}
+.room-body{padding:32px 28px}
+.room-tier{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--stone);margin-bottom:12px}
+.room-name{font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:300;color:var(--ink);margin-bottom:10px}
+.room-desc{font-size:12px;color:var(--warm-grey);line-height:1.8;margin-bottom:20px}
+.room-features{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:24px}
+.room-features li{font-size:11px;color:var(--stone);display:flex;align-items:center;gap:8px}
+.room-features li::before{content:"";width:12px;height:1px;background:var(--gold);flex-shrink:0}
+.room-cta{display:block;text-align:center;padding:12px;font-size:9px;letter-spacing:2px;text-transform:uppercase;font-weight:600;text-decoration:none;border:1px solid var(--ink);color:var(--ink);transition:all 0.3s}
+.room-cta:hover{background:var(--gold);border-color:var(--gold);color:var(--dark)}
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:80px}
+.test-card{background:var(--white);padding:44px 36px}
+.test-quote{font-family:"Cormorant Garamond",serif;font-size:80px;color:var(--sand);line-height:0.7;margin-bottom:20px;display:block}
+.test-text{font-size:14px;color:var(--warm-grey);line-height:1.85;font-style:italic;margin-bottom:28px}
+.test-author{display:flex;align-items:center;gap:14px}
+.test-avatar{width:40px;height:40px;border-radius:50%;background:var(--sand);display:flex;align-items:center;justify-content:center;font-family:"Cormorant Garamond",serif;font-size:18px;color:var(--gold)}
+.test-name{font-size:11px;font-weight:600;color:var(--ink);letter-spacing:1px;text-transform:uppercase}
+.test-sub{font-size:10px;color:var(--stone)}
+.hiw-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:80px}
+.hiw-step{background:rgba(255,255,255,0.03);padding:52px 40px;border-top:2px solid transparent;transition:all 0.3s}
+.hiw-step:hover{border-color:var(--gold);background:rgba(196,154,46,0.04)}
+.hiw-n{font-family:"Cormorant Garamond",serif;font-size:64px;font-weight:300;color:var(--gold);opacity:0.25;line-height:1;margin-bottom:20px}
+.hiw-title{font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:400;color:rgba(255,255,255,0.9);margin-bottom:12px}
+.hiw-desc{font-size:12px;color:rgba(255,255,255,0.4);line-height:1.8}
+@media(max-width:768px){
+  .amenities-grid,.rooms-grid,.test-grid,.hiw-grid{grid-template-columns:1fr}
+  .resort-ig-banner{padding:60px 24px}
+  .am-item{flex-direction:column;gap:20px}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-panel" id="loaderPanelTop"></div>
+  <div class="loader-logo" id="loaderLogo">
+    <svg width="52" height="52" viewBox="0 0 52 52" fill="none" id="loaderIcon">
+      <circle cx="26" cy="26" r="25" stroke="#c49a2e" stroke-width="1.2"/>
+      <ellipse cx="26" cy="30" rx="10" ry="8" fill="none" stroke="#c49a2e" stroke-width="1.2"/>
+      <circle cx="18" cy="20" r="3" fill="none" stroke="#c49a2e" stroke-width="1.2"/>
+      <circle cx="26" cy="17" r="3" fill="none" stroke="#c49a2e" stroke-width="1.2"/>
+      <circle cx="34" cy="20" r="3" fill="none" stroke="#c49a2e" stroke-width="1.2"/>
+      <circle cx="14" cy="27" r="2.5" fill="none" stroke="#c49a2e" stroke-width="1.2"/>
+      <circle cx="38" cy="27" r="2.5" fill="none" stroke="#c49a2e" stroke-width="1.2"/>
+    </svg>
+    <div>HOTEL &amp; <em>RESORT</em></div>
+    <div class="loader-line" id="loaderLine"></div>
+    <div class="loader-sub" id="loaderSub">Simpor Dog Resort</div>
+  </div>
+</div>
+<a id="phoneFloat" href="tel:+381641234567" aria-label="Pozovite nas">
+  <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6.17 6.17l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+</a>
+<div class="mobile-overlay" id="mobileOverlay">
+  <button class="mobile-close" onclick="closeMobile()">x</button>
+  <a href="index.html" onclick="closeMobile()">Pocetna</a>
+  <a href="about.html" onclick="closeMobile()">O Nama</a>
+  <a href="usluge.html" onclick="closeMobile()">Usluge</a>
+  <a href="our-stars.html" onclick="closeMobile()">Our Stars</a>
+  <a href="hotel-resort.html" onclick="closeMobile()">Hotel Resort</a>
+</div>
+<div id="lightbox" onclick="closeLightbox(event)">
+  <div class="lb-img-wrap">
+    <img id="lbImg" src="" alt=""/>
+    <button class="lb-close" onclick="closeLightboxBtn()">x</button>
+    <button class="lb-prev" onclick="lbNav(-1)">&#8592;</button>
+    <button class="lb-next" onclick="lbNav(1)">&#8594;</button>
+    <div class="lb-info" id="lbInfo"></div>
+  </div>
+</div>
+<nav id="nav">
+  <a class="nav-logo" href="index.html">
+    <div class="nav-logo-mark">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c49a2e" stroke-width="1.5">
+        <ellipse cx="12" cy="16" rx="7" ry="5"/><circle cx="5" cy="9" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="19" cy="9" r="2"/><circle cx="2.5" cy="13" r="1.5"/><circle cx="21.5" cy="13" r="1.5"/>
+      </svg>
+    </div>
+    SIMPOR
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Pocetna</a></li>
+    <li><a href="about.html">O Nama</a></li>
+    <li><a href="usluge.html">Usluge</a></li>
+    <li><a href="our-stars.html">Our Stars</a></li>
+    <li><a href="hotel-resort.html" class="active">Hotel Resort</a></li>
+  </ul>
+  <a href="index.html#contact" class="nav-book">Rezervisite</a>
+  <button class="hamburger" onclick="toggleMobile()" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<section class="page-hero" style="height:72vh">
+  <img class="page-hero-bg" src="images/indoor.png" alt="Simpor Dog Resort" id="heroBg"/>
+  <div class="page-hero-tint"></div>
+  <div class="page-hero-content">
+    <p class="page-hero-eyebrow fade-up">@simpor_dog_resort</p>
+    <h1 class="page-hero-h fade-up">Hotel &amp; <em>Resort</em></h1>
+    <p class="page-hero-sub fade-up">Premium smestaj za vase pse. Profesionalna briga, igra i ljubav — sve dok ste vi na odmoru.</p>
+  </div>
+  <div class="hero-badge" id="heroBadge" style="right:64px;bottom:100px">
+    <div class="hero-badge-inner">
+      <div class="hero-badge-n">24/7</div>
+      <div class="hero-badge-l">Strucni Nadzor</div>
+    </div>
+  </div>
+</section>
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item">Dog Hotel <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Pet Resort <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Dnevni Boravak <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Meradog Ishrana <span class="marquee-dot"></span></span>
+    <span class="marquee-item">24/7 Nadzor <span class="marquee-dot"></span></span>
+    <span class="marquee-item">@simpor_dog_resort <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Dog Hotel <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Pet Resort <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Dnevni Boravak <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Meradog Ishrana <span class="marquee-dot"></span></span>
+    <span class="marquee-item">24/7 Nadzor <span class="marquee-dot"></span></span>
+    <span class="marquee-item">@simpor_dog_resort <span class="marquee-dot"></span></span>
+  </div>
+</div>
+<div class="resort-ig-banner">
+  <h3>Pratite <em>@simpor_dog_resort</em></h3>
+  <p>Svakodnevni prikaz srece i zabave — fotografije, video i najnovije vesti iz Simpor Dog Resorta.</p>
+  <a href="https://www.instagram.com/simpor_dog_resort" target="_blank" class="ig-btn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+    Poseti @simpor_dog_resort
+  </a>
+</div>
+<section style="padding:140px 0;background:var(--cream)">
+  <div class="services-wrap" style="padding-bottom:0">
+    <div class="services-head">
+      <p class="eyebrow fade-up">Resort Prednosti</p>
+      <h2 class="section-h fade-up">Sve za <em>udobnost</em> vaseg ljubimca</h2>
+    </div>
+    <div class="resort-features">
+      <div class="rf-card fade-up">
+        <div class="rf-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c49a2e" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <h3 class="rf-title">24/7 Nadzor</h3>
+        <p class="rf-desc">Strucno osoblje uvek prisutno — danonocna nega i paznja za svakog psa.</p>
+      </div>
+      <div class="rf-card fade-up">
+        <div class="rf-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c49a2e" stroke-width="1.5" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+        <h3 class="rf-title">Komforni Smestaj</h3>
+        <p class="rf-desc">Prostrane, ciste prostorije prilagodjene velicini i karakteru vaseg psa.</p>
+      </div>
+      <div class="rf-card fade-up">
+        <div class="rf-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c49a2e" stroke-width="1.5" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+        <h3 class="rf-title">Meradog Ishrana</h3>
+        <p class="rf-desc">Premium Meradog hrana za optimalno zdravlje i energiju tokom celog boravka.</p>
+      </div>
+      <div class="rf-card fade-up">
+        <div class="rf-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c49a2e" stroke-width="1.5" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+        <h3 class="rf-title">Ljubav i Paznja</h3>
+        <p class="rf-desc">Svaki pas dobija individualnu paznju i igru — kao da je kod kuce, ali jos bolje.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section style="padding:0 0 140px;background:var(--cream)">
+  <div style="max-width:1240px;margin:0 auto;padding:0 64px">
+    <p class="eyebrow fade-up">Sadrzaji</p>
+    <h2 class="section-h fade-up">Resort koji <em>odusevljava</em></h2>
+    <div class="amenities-grid">
+      <div class="am-item fade-up">
+        <div class="am-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c49a2e" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+        <div class="am-body"><h3>Unutrasnja Arena</h3><p>Ogromna pokrivena arena za igru bez obzira na vreme. Vas pas je uvek aktivan i srecan.</p></div>
+      </div>
+      <div class="am-item fade-up">
+        <div class="am-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c49a2e" stroke-width="1.5" stroke-linecap="round"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/></svg></div>
+        <div class="am-body"><h3>Prostrani Prostori za Trcanje</h3><p>Velika travnata povrsina za slobodan trk i igru na svezem vazduhu — pod nadzorom strucnog osoblja.</p></div>
+      </div>
+      <div class="am-item fade-up">
+        <div class="am-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c49a2e" stroke-width="1.5" stroke-linecap="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div>
+        <div class="am-body"><h3>Video Izvestaji</h3><p>Redovne fotografije i video snimci — uvek znate da je vas ljubimac srecan, zdrav i zauzet.</p></div>
+      </div>
+      <div class="am-item fade-up">
+        <div class="am-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c49a2e" stroke-width="1.5" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6.17 6.17l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+        <div class="am-body"><h3>Stalna Dostupnost</h3><p>Nas tim je uvek dostupan telefonom. Bilo kakvo pitanje — tu smo za vas tokom celog boravka.</p></div>
+      </div>
+      <div class="am-item fade-up">
+        <div class="am-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c49a2e" stroke-width="1.5" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="am-body"><h3>Veterinarska Kontrola</h3><p>Redovne zdravstvene kontrole i brz odgovor na bilo kakve zdravstvene potrebe vaseg psa.</p></div>
+      </div>
+      <div class="am-item fade-up">
+        <div class="am-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c49a2e" stroke-width="1.5" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+        <div class="am-body"><h3>Opcionalni Trening</h3><p>Iskoristite boravak i za trening! Dodajte sesije poslušnosti uz standardni smestaj.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section style="padding:0 0 140px;background:var(--warm-white)">
+  <div style="max-width:1240px;margin:0 auto;padding:0 64px">
+    <p class="eyebrow fade-up">Tipovi Smestaja</p>
+    <h2 class="section-h fade-up">Odaberite savrseni <em>paket</em></h2>
+    <div class="rooms-grid">
+      <div class="room-card fade-up">
+        <div class="room-img"><img src="images/indoor.png" alt="Standard"/></div>
+        <div class="room-body">
+          <div class="room-tier">Standard</div>
+          <h3 class="room-name">Udoban Boravak</h3>
+          <p class="room-desc">Idealno za kratke boravke. Sve sto je potrebno za srecnog psa.</p>
+          <ul class="room-features"><li>Privatna prostorija</li><li>2x dnevne setnje</li><li>Meradog ishrana</li><li>Dnevni izvestaj</li></ul>
+          <a href="index.html#contact" class="room-cta">Rezervisite</a>
+        </div>
+      </div>
+      <div class="room-card fade-up" style="background:var(--dark)">
+        <div class="room-img"><img src="images/building.png" alt="Premium"/></div>
+        <div class="room-body">
+          <div class="room-tier" style="color:var(--gold)">Premium Najpopularnije</div>
+          <h3 class="room-name" style="color:#fff">Premium Boravak</h3>
+          <p class="room-desc" style="color:rgba(255,255,255,0.45)">Prosirena prostorija, vise aktivnosti i posebna individualna paznja.</p>
+          <ul class="room-features"><li style="color:rgba(255,255,255,0.45)">Prosirena privatna prostorija</li><li style="color:rgba(255,255,255,0.45)">4x dnevne aktivnosti</li><li style="color:rgba(255,255,255,0.45)">Premium Meradog ishrana</li><li style="color:rgba(255,255,255,0.45)">Video i foto izvestaj</li><li style="color:rgba(255,255,255,0.45)">Playtime u areni</li></ul>
+          <a href="index.html#contact" class="room-cta" style="border-color:var(--gold);color:var(--gold)">Rezervisite</a>
+        </div>
+      </div>
+      <div class="room-card fade-up">
+        <div class="room-img"><img src="images/family.png" alt="VIP"/></div>
+        <div class="room-body">
+          <div class="room-tier">VIP Elite</div>
+          <h3 class="room-name">VIP Boravak</h3>
+          <p class="room-desc">Ultimativno iskustvo — 5-zvezdičani hotel za vaseg ljubimca. Sve ukljuceno.</p>
+          <ul class="room-features"><li>Suite prostorija</li><li>Neogranicene aktivnosti</li><li>Personalizovana rutina</li><li>Live video nadzor</li><li>Trening sesija ukljucena</li></ul>
+          <a href="index.html#contact" class="room-cta">Rezervisite</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section style="background:var(--dark);padding:140px 0">
+  <div style="max-width:1240px;margin:0 auto;padding:0 64px">
+    <p class="eyebrow fade-up" style="color:rgba(196,154,46,0.8)">Kako Funkcionise</p>
+    <h2 class="section-h fade-up" style="color:#fff">Rezervacija u <em>3 koraka</em></h2>
+    <div class="hiw-grid">
+      <div class="hiw-step fade-up"><div class="hiw-n">01</div><h3 class="hiw-title">Kontaktirajte Nas</h3><p class="hiw-desc">Pozovite nas ili pisite na Instagram. Recite nam datum, trajanje i sve o vašem psu.</p></div>
+      <div class="hiw-step fade-up"><div class="hiw-n">02</div><h3 class="hiw-title">Prijem Psa</h3><p class="hiw-desc">Dovezite psa sa dokumentima i omiljenim stvarima. Nas tim preuzima brigu — idite bez brige.</p></div>
+      <div class="hiw-step fade-up"><div class="hiw-n">03</div><h3 class="hiw-title">Uzivajte Mirno</h3><p class="hiw-desc">Pratite napredak kroz izvestaje. Pokupite srecnog i odmortnog ljubimca kada se vratite.</p></div>
+    </div>
+  </div>
+</section>
+<section style="padding:140px 0;background:var(--warm-white)">
+  <div style="max-width:1100px;margin:0 auto;padding:0 64px">
+    <p class="eyebrow fade-up">Utisci</p>
+    <h2 class="section-h fade-up">Sto kazu <em>vlasnici</em></h2>
+    <div class="test-grid">
+      <div class="test-card fade-up"><span class="test-quote">"</span><p class="test-text">Nas Max je uvek srecan kada ide u Simpor Resort. Osoblje je fenomenalno, uvek dobijemo izvestaj i fotografije. Preporucujem svima!</p><div class="test-author"><div class="test-avatar">M</div><div><div class="test-name">Marija P.</div><div class="test-sub">Vlasnica nemackog ovcara Maxa</div></div></div></div>
+      <div class="test-card fade-up"><span class="test-quote">"</span><p class="test-text">Jedino mesto gde mogu ostaviti Bellu bez brige. Profesionalnost, ljubav i briga na jednom mestu. Uvek se vrati sretna i odmorna.</p><div class="test-author"><div class="test-avatar">S</div><div><div class="test-name">Stefan K.</div><div class="test-sub">Vlasnik malinoa Belle</div></div></div></div>
+      <div class="test-card fade-up"><span class="test-quote">"</span><p class="test-text">Simpor nije hotel — to je pravi resort! Bruno se toliko veseli da smo skoro ljubomorni. Hvala celom Simpor timu!</p><div class="test-author"><div class="test-avatar">A</div><div><div class="test-name">Ana i Nikola</div><div class="test-sub">Vlasnici labradora Bruna</div></div></div></div>
+    </div>
+  </div>
+</section>
+<section id="photo-gallery" style="padding:120px 0;background:var(--cream)">
+  <div class="pg-header">
+    <div><p class="eyebrow fade-up">Resort Galerija</p><h2 class="section-h fade-up"><span id="pgCurrent" style="color:var(--gold)">01</span> / <span style="color:var(--sand)">04</span></h2></div>
+    <div class="fade-up"><p style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--stone)">Prevucite za vise</p></div>
+  </div>
+  <div class="pg-strip-wrap" id="pgStripWrap">
+    <div id="pgStrip">
+      <div class="pg-thumb" data-idx="0" data-src="images/indoor.png" data-caption="Unutrasnja arena Simpor Resort">
+        <img src="images/indoor.png" alt="Arena"/><div class="pg-thumb-overlay"><div class="pg-zoom">+</div></div>
+      </div>
+      <div class="pg-thumb" data-idx="1" data-src="images/building.png" data-caption="Simpor Dog Resort objekat Kragujevac">
+        <img src="images/building.png" alt="Objekat"/><div class="pg-thumb-overlay"><div class="pg-zoom">+</div></div>
+      </div>
+      <div class="pg-thumb" data-idx="2" data-src="images/family.png" data-caption="Sreca pas i porodica">
+        <img src="images/family.png" alt="Porodica"/><div class="pg-thumb-overlay"><div class="pg-zoom">+</div></div>
+      </div>
+      <div class="pg-thumb" data-idx="3" data-src="images/hero2.png" data-caption="Aktivnosti slobodan trk">
+        <img src="images/hero2.png" alt="Aktivnosti"/><div class="pg-thumb-overlay"><div class="pg-zoom">+</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="pullquote">
+  <div class="pq-deco">"</div>
+  <blockquote class="pq-text fade-up">"Vas pas zasluzuje odmor koji i vi <em>sanjate</em> — dobrodosli u Simpor Dog Resort."</blockquote>
+  <p class="pq-author fade-up">— @simpor_dog_resort</p>
+  <div class="pq-sep fade-up"></div>
+  <div style="margin-top:48px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap" class="fade-up">
+    <a href="index.html#contact" class="btn-fill">Rezervisite Smestaj</a>
+    <a href="https://www.instagram.com/simpor_dog_resort" target="_blank" class="btn-ghost" style="border-color:rgba(255,255,255,0.3);color:rgba(255,255,255,0.7);display:inline-flex;align-items:center;gap:8px">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      @simpor_dog_resort
+    </a>
+  </div>
+</section>
+<footer>
+  <div class="footer-grid">
+    <div class="f-col">
+      <div class="f-brand-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c49a2e" stroke-width="1.2" style="flex-shrink:0"><ellipse cx="12" cy="16" rx="7" ry="5"/><circle cx="5" cy="9" r="2.2"/><circle cx="12" cy="6" r="2.2"/><circle cx="19" cy="9" r="2.2"/><circle cx="2.5" cy="13" r="1.8"/><circle cx="21.5" cy="13" r="1.8"/></svg>SIMPOR <em>DOG CENTER</em></div>
+      <p class="f-desc">Profesionalni kennel i centar za trening pasa u Kragujevcu. FCI 3428 od 2008.</p>
+      <div class="f-socials">
+        <a href="https://www.instagram.com/simpor_dogcentar" class="f-soc" target="_blank"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="https://www.instagram.com/simpor_dog_resort" class="f-soc" target="_blank"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+      </div>
+    </div>
+    <div class="f-col">
+      <div class="f-col-title">Navigacija</div>
+      <ul class="f-links"><li><a href="index.html">Pocetna</a></li><li><a href="about.html">O Nama</a></li><li><a href="usluge.html">Usluge</a></li><li><a href="our-stars.html">Our Stars</a></li><li><a href="hotel-resort.html">Hotel Resort</a></li></ul>
+    </div>
+    <div class="f-col">
+      <div class="f-col-title">Resort</div>
+      <ul class="f-links"><li><a href="hotel-resort.html">Standard Smestaj</a></li><li><a href="hotel-resort.html">Premium Smestaj</a></li><li><a href="hotel-resort.html">VIP Smestaj</a></li><li><a href="hotel-resort.html">Dnevni Boravak</a></li></ul>
+    </div>
+    <div class="f-col">
+      <div class="f-col-title">Kontakt</div>
+      <ul class="f-links"><li><a href="tel:+381641234567">+381 64 123 45 67</a></li><li><a href="https://www.instagram.com/simpor_dogcentar" target="_blank">@simpor_dogcentar</a></li><li><a href="https://www.instagram.com/simpor_dog_resort" target="_blank">@simpor_dog_resort</a></li></ul>
+    </div>
+  </div>
+  <div class="footer-bottom"><div>2024 Simpor Dog Center. Sva prava zadrzana.</div><div>FCI 3428 Kragujevac, Srbija</div></div>
+</footer>
+</body>
+</html>

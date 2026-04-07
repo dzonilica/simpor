@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Our Stars — Simpor Dog Center · Nagrađivani Psi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<link rel="stylesheet" href="style.css"/>
+<script src="script.js" defer></script>
+<style>
+.trophies-showcase{padding:140px 0;background:var(--cream)}
+.showcase-wrap{max-width:1240px;margin:0 auto;padding:0 64px}
+.showcase-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin-top:80px}
+.showcase-img{position:relative}
+.showcase-img img{width:100%;height:560px;object-fit:cover;display:block}
+.showcase-tag{position:absolute;top:28px;left:28px;background:var(--gold);color:var(--dark);font-size:8px;letter-spacing:3px;text-transform:uppercase;padding:8px 16px;font-weight:700}
+.showcase-text .eyebrow{justify-content:flex-start}
+.showcase-text h2{font-family:"Cormorant Garamond",serif;font-size:clamp(38px,5vw,64px);font-weight:300;color:var(--ink);line-height:1.05;margin:20px 0 24px}
+.showcase-text h2 em{font-style:italic;color:var(--gold)}
+.showcase-text p{font-size:14px;color:var(--warm-grey);line-height:1.9;font-weight:300}
+.awards-list{margin-top:40px;display:flex;flex-direction:column;gap:16px}
+.award-item{display:flex;align-items:center;gap:20px;padding:18px 24px;border:1px solid var(--sand);transition:all 0.3s;position:relative;overflow:hidden}
+.award-item::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold)}
+.award-item:hover{background:var(--white);box-shadow:0 8px 32px rgba(14,11,9,0.06)}
+.award-icon{width:36px;height:36px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.award-body strong{display:block;font-size:12px;letter-spacing:1px;font-weight:600;color:var(--ink);margin-bottom:3px}
+.award-body span{font-size:12px;color:var(--stone)}
+
+/* Stars showcase */
+.stars-section{padding:0 0 140px;background:var(--cream)}
+.stars-wrap{max-width:1240px;margin:0 auto;padding:0 64px}
+.stars-grid-full{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:60px}
+.star-full-card{position:relative;overflow:hidden;aspect-ratio:2/3;cursor:pointer;background:var(--dark)}
+.star-full-card img{width:100%;height:100%;object-fit:cover;transition:transform 0.8s cubic-bezier(0.25,0.46,0.45,0.94),filter 0.5s}
+.star-full-card:hover img{transform:scale(1.05);filter:brightness(0.7)}
+.star-full-info{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:36px 28px;background:linear-gradient(to top,rgba(14,11,9,0.9) 0%,rgba(14,11,9,0.2) 50%,transparent 100%)}
+.star-full-name{font-family:"Cormorant Garamond",serif;font-size:32px;font-weight:300;color:#fff;margin-bottom:4px}
+.star-full-breed{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.star-full-tag{display:inline-flex;align-items:center;gap:8px;font-size:10px;color:rgba(255,255,255,0.5);letter-spacing:1.5px;text-transform:uppercase}
+.star-full-tag::before{content:"";width:14px;height:1px;background:var(--gold)}
+
+/* Competition results */
+.results-section{padding:140px 0;background:var(--dark)}
+.results-wrap{max-width:1240px;margin:0 auto;padding:0 64px}
+.results-table{width:100%;border-collapse:collapse;margin-top:60px}
+.results-table th{text-align:left;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.3);padding:16px 20px;border-bottom:1px solid rgba(196,154,46,0.15);font-weight:500}
+.results-table td{padding:20px 20px;border-bottom:1px solid rgba(255,255,255,0.04);font-size:13px;color:rgba(255,255,255,0.6);vertical-align:middle}
+.results-table tr:hover td{color:rgba(255,255,255,0.9);background:rgba(196,154,46,0.03)}
+.result-place{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.result-place.gold{color:var(--gold)}
+.result-place.silver{color:#a0a0b0}
+.result-gold-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);flex-shrink:0}
+.result-silver-dot{width:8px;height:8px;border-radius:50%;background:#a0a0b0;flex-shrink:0}
+.result-dog{color:#fff;font-family:"Cormorant Garamond",serif;font-size:16px;font-weight:300}
+
+/* gallery strip on this page */
+.kennel-strip{background:var(--warm-white);padding:120px 0}
+
+@media(max-width:768px){
+  .showcase-inner{grid-template-columns:1fr;gap:48px}
+  .stars-grid-full{grid-template-columns:1fr 1fr}
+  .showcase-wrap,.stars-wrap,.results-wrap{padding:0 24px}
+  .results-table{font-size:11px}
+  .results-table th,.results-table td{padding:14px 10px}
+}
+@media(max-width:480px){
+  .stars-grid-full{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div id="loader">
+  <div class="loader-panel" id="loaderPanelTop"></div>
+  <div class="loader-logo" id="loaderLogo">
+    <svg width="52" height="52" viewBox="0 0 52 52" fill="none" id="loaderIcon">
+      <circle cx="26" cy="26" r="25" stroke="#c49a2e" stroke-width="1.2"/>
+      <ellipse cx="26" cy="30" rx="10" ry="8" fill="none" stroke="#c49a2e" stroke-width="1.2"/>
+      <circle cx="18" cy="20" r="3" fill="none" stroke="#c49a2e" stroke-width="1.2"/>
+      <circle cx="26" cy="17" r="3" fill="none" stroke="#c49a2e" stroke-width="1.2"/>
+      <circle cx="34" cy="20" r="3" fill="none" stroke="#c49a2e" stroke-width="1.2"/>
+      <circle cx="14" cy="27" r="2.5" fill="none" stroke="#c49a2e" stroke-width="1.2"/>
+      <circle cx="38" cy="27" r="2.5" fill="none" stroke="#c49a2e" stroke-width="1.2"/>
+    </svg>
+    <div>OUR <em>STARS</em></div>
+    <div class="loader-line" id="loaderLine"></div>
+    <div class="loader-sub" id="loaderSub">Nagrađivani Psi</div>
+  </div>
+</div>
+
+<a id="phoneFloat" href="tel:+381641234567" aria-label="Pozovite nas">
+  <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6.17 6.17l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+</a>
+
+<div class="mobile-overlay" id="mobileOverlay">
+  <button class="mobile-close" onclick="closeMobile()">×</button>
+  <a href="index.html" onclick="closeMobile()">Početna</a>
+  <a href="about.html" onclick="closeMobile()">O Nama</a>
+  <a href="usluge.html" onclick="closeMobile()">Usluge</a>
+  <a href="our-stars.html" onclick="closeMobile()">Our Stars</a>
+  <a href="hotel-resort.html" onclick="closeMobile()">Hotel &amp; Resort</a>
+</div>
+
+<div id="lightbox" onclick="closeLightbox(event)">
+  <div class="lb-img-wrap">
+    <img id="lbImg" src="" alt=""/>
+    <button class="lb-close" onclick="closeLightboxBtn()">×</button>
+    <button class="lb-prev" onclick="lbNav(-1)">&#8592;</button>
+    <button class="lb-next" onclick="lbNav(1)">&#8594;</button>
+    <div class="lb-info" id="lbInfo"></div>
+  </div>
+</div>
+
+<nav id="nav">
+  <a class="nav-logo" href="index.html">
+    <div class="nav-logo-mark">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c49a2e" stroke-width="1.5">
+        <ellipse cx="12" cy="16" rx="7" ry="5"/><circle cx="5" cy="9" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="19" cy="9" r="2"/><circle cx="2.5" cy="13" r="1.5"/><circle cx="21.5" cy="13" r="1.5"/>
+      </svg>
+    </div>
+    SIMPOR
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Početna</a></li>
+    <li><a href="about.html">O Nama</a></li>
+    <li><a href="usluge.html">Usluge</a></li>
+    <li><a href="our-stars.html" class="active">Our Stars</a></li>
+    <li><a href="hotel-resort.html">Hotel &amp; Resort</a></li>
+  </ul>
+  <a href="index.html#contact" class="nav-book">Kontaktirajte Nas</a>
+  <button class="hamburger" onclick="toggleMobile()" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <img class="page-hero-bg" src="images/kennel.png" alt="Our Stars" id="heroBg"/>
+  <div class="page-hero-tint"></div>
+  <div class="page-hero-content">
+    <p class="page-hero-eyebrow fade-up">Nagrađivani Psi</p>
+    <h1 class="page-hero-h fade-up">Our <em>Stars</em></h1>
+    <p class="page-hero-sub fade-up">Upoznajte šampione koji nose boje Simpor Dog Centra na takmičenjima u celoj Srbiji i regionu.</p>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item">Šampioni Srbije <span class="marquee-dot"></span></span>
+    <span class="marquee-item">MM ČKNO 2021 <span class="marquee-dot"></span></span>
+    <span class="marquee-item">IGP Prvaci <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Nemački Ovčar <span class="marquee-dot"></span></span>
+    <span class="marquee-item">FCI Takmičenja <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Simpor Stars <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Šampioni Srbije <span class="marquee-dot"></span></span>
+    <span class="marquee-item">MM ČKNO 2021 <span class="marquee-dot"></span></span>
+    <span class="marquee-item">IGP Prvaci <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Nemački Ovčar <span class="marquee-dot"></span></span>
+    <span class="marquee-item">FCI Takmičenja <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Simpor Stars <span class="marquee-dot"></span></span>
+  </div>
+</div>
+
+<!-- TROPHY SHOWCASE -->
+<section class="trophies-showcase">
+  <div class="showcase-wrap">
+    <div class="showcase-inner">
+      <div class="showcase-img fade-up">
+        <div class="showcase-tag">🏆 Šampion 2021</div>
+        <img src="images/trophies.png" alt="Šampion — 1. Mesto MM ČKNO 2021"/>
+      </div>
+      <div class="showcase-text">
+        <p class="eyebrow fade-up">Naš Ponos</p>
+        <h2 class="fade-up">1. Mesto<br/><em>MM ČKNO 2021</em></h2>
+        <p class="fade-up">Simpor Dog Center je ponosan na osvajanje prvog mesta na Memorijalnom Moucu ČKNO 2021 u Opatovcu nad Labem. Ovo je samo jedna u nizu titula koje naši psi i treneri osvajaju na prestižnim takmičenjima.</p>
+        <div class="awards-list fade-up">
+          <div class="award-item">
+            <div class="award-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c49a2e" stroke-width="1.5"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+            </div>
+            <div class="award-body">
+              <strong>1. Mesto — MM ČKNO 2021</strong>
+              <span>Opatovac nad Labem · Poslušnost i Zaštita</span>
+            </div>
+          </div>
+          <div class="award-item">
+            <div class="award-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c49a2e" stroke-width="1.5"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+            </div>
+            <div class="award-body">
+              <strong>Državni Šampion — IGP</strong>
+              <span>Republika Srbija · Više sezona</span>
+            </div>
+          </div>
+          <div class="award-item">
+            <div class="award-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c49a2e" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <div class="award-body">
+              <strong>30+ Takmičarskih Titula</strong>
+              <span>Nacionalna i međunarodna takmičenja</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STARS GRID -->
+<section class="stars-section">
+  <div class="stars-wrap">
+    <p class="eyebrow fade-up">Naši Šampioni</p>
+    <h2 class="section-h fade-up">Zvezde koje sijaju <em>najsjajnije</em></h2>
+    <div class="stars-grid-full">
+      <div class="star-full-card fade-up">
+        <img src="images/black-gsd.png" alt="Crni ovčar — Simpor"/>
+        <div class="star-full-info">
+          <div class="star-full-name">Simpor Shadow</div>
+          <div class="star-full-breed">Nemački Ovčar — Crni</div>
+          <div class="star-full-tag">IGP 3 · Državni Šampion</div>
+        </div>
+      </div>
+      <div class="star-full-card fade-up">
+        <img src="images/hero1.png" alt="Simpor trening psi" style="object-position:center top"/>
+        <div class="star-full-info">
+          <div class="star-full-name">Simpor Elite Pack</div>
+          <div class="star-full-breed">Nemački Ovčar · Malinoa</div>
+          <div class="star-full-tag">Trening Šampioni</div>
+        </div>
+      </div>
+      <div class="star-full-card fade-up">
+        <img src="images/trophies.png" alt="MM ČKNO Šampion"/>
+        <div class="star-full-info">
+          <div class="star-full-name">Simpor Legend</div>
+          <div class="star-full-breed">Nemački Ovčar — Šampion</div>
+          <div class="star-full-tag">MM ČKNO 2021 · 1. Mesto</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPETITION RESULTS TABLE -->
+<section class="results-section">
+  <div class="results-wrap">
+    <p class="eyebrow fade-up" style="color:rgba(196,154,46,0.8)">Rezultati</p>
+    <h2 class="section-h fade-up" style="color:#fff">Takmičarskie <em>Uspesi</em></h2>
+    <table class="results-table fade-up">
+      <thead>
+        <tr>
+          <th>Mesto</th>
+          <th>Pas</th>
+          <th>Takmičenje</th>
+          <th>Kategorija</th>
+          <th>Godina</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="result-place gold"><span class="result-gold-dot"></span>1. Mesto</span></td>
+          <td><span class="result-dog">Simpor Legend</span></td>
+          <td>MM ČKNO — Opatovac nad Labem</td>
+          <td>IGP — Poslušnost &amp; Zaštita</td>
+          <td>2021</td>
+        </tr>
+        <tr>
+          <td><span class="result-place gold"><span class="result-gold-dot"></span>1. Mesto</span></td>
+          <td><span class="result-dog">Simpor Champion</span></td>
+          <td>Državno Prvenistvo Srbije</td>
+          <td>IGP 3</td>
+          <td>2022</td>
+        </tr>
+        <tr>
+          <td><span class="result-place silver"><span class="result-silver-dot"></span>2. Mesto</span></td>
+          <td><span class="result-dog">Simpor Flash</span></td>
+          <td>Regionalno Takmičenje — Beograd</td>
+          <td>IGP 2</td>
+          <td>2022</td>
+        </tr>
+        <tr>
+          <td><span class="result-place gold"><span class="result-gold-dot"></span>1. Mesto</span></td>
+          <td><span class="result-dog">Simpor Elite</span></td>
+          <td>Kup Srbije — IPO</td>
+          <td>IPO 1</td>
+          <td>2023</td>
+        </tr>
+        <tr>
+          <td><span class="result-place gold"><span class="result-gold-dot"></span>1. Mesto</span></td>
+          <td><span class="result-dog">Simpor Shadow</span></td>
+          <td>Prvenistvo Šumadijskog Okruga</td>
+          <td>IGP 3</td>
+          <td>2023</td>
+        </tr>
+        <tr>
+          <td><span class="result-place silver"><span class="result-silver-dot"></span>2. Mesto</span></td>
+          <td><span class="result-dog">Simpor Royal</span></td>
+          <td>Balkanski Šampionat</td>
+          <td>IGP 3</td>
+          <td>2024</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- PHOTO STRIP -->
+<section class="kennel-strip" id="photo-gallery">
+  <div class="pg-header">
+    <div>
+      <p class="eyebrow fade-up">Galerija Šampiona</p>
+      <h2 class="section-h fade-up"><span id="pgCurrent" style="color:var(--gold)">01</span> / <span style="color:var(--sand)">04</span></h2>
+    </div>
+  </div>
+  <div class="pg-strip-wrap" id="pgStripWrap">
+    <div id="pgStrip">
+      <div class="pg-thumb" data-idx="0" data-src="images/trophies.png" data-caption="MM ČKNO 2021 — 1. Mesto">
+        <img src="images/trophies.png" alt="Trofeje"/>
+        <div class="pg-thumb-overlay"><div class="pg-zoom">⊕</div></div>
+      </div>
+      <div class="pg-thumb" data-idx="1" data-src="images/kennel.png" data-caption="Simpor Kennel — FCI 3428">
+        <img src="images/kennel.png" alt="Kennel"/>
+        <div class="pg-thumb-overlay"><div class="pg-zoom">⊕</div></div>
+      </div>
+      <div class="pg-thumb" data-idx="2" data-src="images/black-gsd.png" data-caption="Crni Nemački Ovčar — Simpor">
+        <img src="images/black-gsd.png" alt="Crni ovčar"/>
+        <div class="pg-thumb-overlay"><div class="pg-zoom">⊕</div></div>
+      </div>
+      <div class="pg-thumb" data-idx="3" data-src="images/hero1.png" data-caption="Simpor Trening — Svi Psi">
+        <img src="images/hero1.png" alt="Trening"/>
+        <div class="pg-thumb-overlay"><div class="pg-zoom">⊕</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PULL QUOTE -->
+<section id="pullquote">
+  <div class="pq-deco">★</div>
+  <blockquote class="pq-text fade-up">
+    "Svaka titula je rezultat bezbrojnih sati treninga, strpljenja i <em>bezuslovne ljubavi</em> prema ovim neverovatnim životinjama."
+  </blockquote>
+  <p class="pq-author fade-up">— Simpor Dog Center</p>
+  <div class="pq-sep fade-up"></div>
+  <div style="margin-top:48px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap" class="fade-up">
+    <a href="usluge.html" class="btn-fill">Naše Usluge</a>
+    <a href="index.html#contact" class="btn-ghost" style="border-color:rgba(255,255,255,0.3);color:rgba(255,255,255,0.7)">Kontaktirajte Nas</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="f-col">
+      <div class="f-brand-logo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c49a2e" stroke-width="1.2" style="flex-shrink:0">
+          <ellipse cx="12" cy="16" rx="7" ry="5"/><circle cx="5" cy="9" r="2.2"/><circle cx="12" cy="6" r="2.2"/><circle cx="19" cy="9" r="2.2"/><circle cx="2.5" cy="13" r="1.8"/><circle cx="21.5" cy="13" r="1.8"/>
+        </svg>
+        SIMPOR <em>DOG CENTER</em>
+      </div>
+      <p class="f-desc">Profesionalni kennel i centar za trening pasa u Kragujevcu. FCI 3428 — nagrađivani uzgaj nemačkih ovčara od 2008.</p>
+      <div class="f-socials">
+        <a href="https://www.instagram.com/simpor_dogcentar" class="f-soc" target="_blank" aria-label="Instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="https://www.instagram.com/simpor_dog_resort" class="f-soc" target="_blank" aria-label="Instagram Resort">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="f-col">
+      <div class="f-col-title">Navigacija</div>
+      <ul class="f-links">
+        <li><a href="index.html">Početna</a></li>
+        <li><a href="about.html">O Nama</a></li>
+        <li><a href="usluge.html">Usluge</a></li>
+        <li><a href="our-stars.html">Our Stars</a></li>
+        <li><a href="hotel-resort.html">Hotel &amp; Resort</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <div class="f-col-title">Usluge</div>
+      <ul class="f-links">
+        <li><a href="usluge.html">Trening Poslušnosti</a></li>
+        <li><a href="usluge.html">IGP / IPO Sport</a></li>
+        <li><a href="hotel-resort.html">Hotel za Pse</a></li>
+        <li><a href="usluge.html">Uzgoj</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <div class="f-col-title">Kontakt</div>
+      <ul class="f-links">
+        <li><a href="tel:+381641234567">+381 64 123 45 67</a></li>
+        <li><a href="https://www.instagram.com/simpor_dogcentar" target="_blank">@simpor_dogcentar</a></li>
+        <li><a href="https://www.instagram.com/simpor_dog_resort" target="_blank">@simpor_dog_resort</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2024 Simpor Dog Center. Sva prava zadržana.</div>
+    <div>FCI 3428 · Kragujevac, Srbija</div>
+  </div>
+</footer>
+
+</body>
+</html>

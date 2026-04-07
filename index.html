@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Simpor Dog Center — Kennel &amp; Trening · Kragujevac, Srbija</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<link rel="stylesheet" href="style.css"/>
+<script src="script.js" defer></script>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-panel" id="loaderPanelTop"></div>
+  <div class="loader-logo" id="loaderLogo">
+    <svg width="52" height="52" viewBox="0 0 52 52" fill="none" id="loaderIcon">
+      <circle cx="26" cy="26" r="25" stroke="#c49a2e" stroke-width="1.2"/>
+      <!-- Paw SVG -->
+      <ellipse cx="26" cy="30" rx="10" ry="8" fill="none" stroke="#c49a2e" stroke-width="1.2"/>
+      <circle cx="18" cy="20" r="3" fill="none" stroke="#c49a2e" stroke-width="1.2"/>
+      <circle cx="26" cy="17" r="3" fill="none" stroke="#c49a2e" stroke-width="1.2"/>
+      <circle cx="34" cy="20" r="3" fill="none" stroke="#c49a2e" stroke-width="1.2"/>
+      <circle cx="14" cy="27" r="2.5" fill="none" stroke="#c49a2e" stroke-width="1.2"/>
+      <circle cx="38" cy="27" r="2.5" fill="none" stroke="#c49a2e" stroke-width="1.2"/>
+    </svg>
+    <div>SIMPOR <em>DOG CENTER</em></div>
+    <div class="loader-line" id="loaderLine"></div>
+    <div class="loader-sub" id="loaderSub">FCI 3428 · Kragujevac, Srbija</div>
+  </div>
+</div>
+
+<!-- PHONE FLOAT -->
+<a id="phoneFloat" href="tel:+381641234567" aria-label="Pozovite nas">
+  <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6.17 6.17l.95-.95a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+</a>
+
+<!-- MOBILE MENU -->
+<div class="mobile-overlay" id="mobileOverlay">
+  <button class="mobile-close" onclick="closeMobile()">×</button>
+  <a href="index.html" onclick="closeMobile()">Početna</a>
+  <a href="about.html" onclick="closeMobile()">O Nama</a>
+  <a href="usluge.html" onclick="closeMobile()">Usluge</a>
+  <a href="our-stars.html" onclick="closeMobile()">Our Stars</a>
+  <a href="hotel-resort.html" onclick="closeMobile()">Hotel &amp; Resort</a>
+</div>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" onclick="closeLightbox(event)">
+  <div class="lb-img-wrap">
+    <img id="lbImg" src="" alt=""/>
+    <button class="lb-close" onclick="closeLightboxBtn()">×</button>
+    <button class="lb-prev" onclick="lbNav(-1)">&#8592;</button>
+    <button class="lb-next" onclick="lbNav(1)">&#8594;</button>
+    <div class="lb-info" id="lbInfo"></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="nav-logo" href="index.html">
+    <div class="nav-logo-mark">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c49a2e" stroke-width="1.5">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
+        <path d="M8 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM12 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM16 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM5 13a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM19 13a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM12 22a6 6 0 0 0 6-6H6a6 6 0 0 0 6 6z" stroke-width="1"/>
+      </svg>
+    </div>
+    SIMPOR
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Početna</a></li>
+    <li><a href="about.html">O Nama</a></li>
+    <li><a href="usluge.html">Usluge</a></li>
+    <li><a href="our-stars.html">Our Stars</a></li>
+    <li><a href="hotel-resort.html">Hotel &amp; Resort</a></li>
+  </ul>
+  <a href="index.html#contact" class="nav-book">Kontaktirajte Nas</a>
+  <button class="hamburger" onclick="toggleMobile()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <!-- Slide 1: dogs running (darkened) -->
+  <img class="hero-slide active darken" src="images/hero2.png" alt="Simpor — psi u trčanju" id="heroBg"/>
+  <!-- Slide 2: trainer with 5 sitting dogs -->
+  <img class="hero-slide inactive darken" src="images/hero1.png" alt="Simpor Dog Centar — trening"/>
+
+  <div class="hero-tint"></div>
+
+  <!-- Corner ornaments -->
+  <div class="hero-corner tl" id="hcTL">
+    <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+      <path d="M2 58 L2 2 L58 2" stroke="#c49a2e" stroke-width="1" opacity="0.7"/>
+      <circle cx="2" cy="2" r="2" fill="#c49a2e" opacity="0.5"/>
+    </svg>
+  </div>
+  <div class="hero-corner tr" id="hcTR">
+    <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+      <path d="M2 58 L2 2 L58 2" stroke="#c49a2e" stroke-width="1" opacity="0.7"/>
+      <circle cx="2" cy="2" r="2" fill="#c49a2e" opacity="0.5"/>
+    </svg>
+  </div>
+  <div class="hero-corner bl" id="hcBL">
+    <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+      <path d="M2 58 L2 2 L58 2" stroke="#c49a2e" stroke-width="1" opacity="0.7"/>
+      <circle cx="2" cy="2" r="2" fill="#c49a2e" opacity="0.5"/>
+    </svg>
+  </div>
+  <div class="hero-corner br" id="hcBR">
+    <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+      <path d="M2 58 L2 2 L58 2" stroke="#c49a2e" stroke-width="1" opacity="0.7"/>
+      <circle cx="2" cy="2" r="2" fill="#c49a2e" opacity="0.5"/>
+    </svg>
+  </div>
+
+  <div class="hero-rule top" id="hrTop"></div>
+  <div class="hero-rule bot" id="hrBot"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow"><span class="hero-eyebrow-inner">Kennel &amp; Dog Training Center · FCI 3428</span></div>
+    <h1 class="hero-h1">
+      <span class="line"><span class="line-inner">Gde se</span></span>
+      <span class="line"><span class="line-inner"><em>Veličina</em> Rađa</span></span>
+    </h1>
+    <p class="hero-sub">Profesionalni trening, uzgoj i hotel za pse — prvoklasna briga o vašem ljubimcu u srcu Srbije.</p>
+    <div class="hero-ctas">
+      <a href="usluge.html" class="btn-fill">Naše Usluge</a>
+      <a href="our-stars.html" class="btn-ghost">Our Stars</a>
+    </div>
+  </div>
+
+  <div class="hero-badge" id="heroBadge">
+    <div class="hero-badge-inner">
+      <div class="hero-badge-n">15+</div>
+      <div class="hero-badge-l">Godina Iskustva</div>
+    </div>
+  </div>
+
+  <!-- Slide dots -->
+  <div class="slide-dots" style="opacity:0">
+    <div class="slide-dot active"></div>
+    <div class="slide-dot"></div>
+  </div>
+
+  <div class="hero-scroll-hint" id="scrollHint">
+    <span class="scroll-label">Istraži</span>
+    <div class="scroll-track"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item">Trening Poslušnosti <span class="marquee-dot"></span></span>
+    <span class="marquee-item">IPO / IGP Sport <span class="marquee-dot"></span></span>
+    <span class="marquee-item">FCI 3428 <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Simpor Dog Center <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Kragujevac, Srbija <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Nagrađivani Uzgoj <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Hotel &amp; Resort <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Nemački Ovčar <span class="marquee-dot"></span></span>
+    <!-- repeat -->
+    <span class="marquee-item">Trening Poslušnosti <span class="marquee-dot"></span></span>
+    <span class="marquee-item">IPO / IGP Sport <span class="marquee-dot"></span></span>
+    <span class="marquee-item">FCI 3428 <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Simpor Dog Center <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Kragujevac, Srbija <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Nagrađivani Uzgoj <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Hotel &amp; Resort <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Nemački Ovčar <span class="marquee-dot"></span></span>
+  </div>
+</div>
+
+<!-- ABOUT PREVIEW -->
+<section id="about">
+  <div class="about-wrap">
+    <div class="about-text">
+      <p class="eyebrow fade-up">Ko Smo Mi</p>
+      <h2 class="section-h fade-up">Strast prema<br/><em>izvrsnosti</em><br/>od 2008.</h2>
+      <p class="about-desc fade-up">
+        Simpor Dog Center je vodeći centar za trening i uzgoj pasa u Srbiji. Sa više od 15 godina iskustva, specijalizovani smo za profesionalni trening nemačkih ovčara — od kućnih ljubimaca do prvaka na takmičenjima.
+      </p>
+      <p class="about-desc fade-up" style="margin-top:16px">
+        Naš tim stručnjaka posvećen je svakom psu individualno, koristeći pozitivne metode treninga koje grade poverenje, poslušnost i karakter.
+      </p>
+      <div class="about-stats fade-up">
+        <div class="stat">
+          <div class="stat-n">15+</div>
+          <div class="stat-l">Godina Iskustva</div>
+        </div>
+        <div class="stat">
+          <div class="stat-n">500+</div>
+          <div class="stat-l">Istrenirane Pse</div>
+        </div>
+        <div class="stat">
+          <div class="stat-n">30+</div>
+          <div class="stat-l">Titula i Nagrada</div>
+        </div>
+      </div>
+      <div style="margin-top:44px" class="fade-up">
+        <a href="about.html" class="btn-fill">Saznajte Više</a>
+      </div>
+    </div>
+    <div class="about-img-col fade-up">
+      <div class="about-img-frame">
+        <img src="images/kennel.png" alt="Simpor Kennel"/>
+        <div class="about-img-label">
+          <div class="about-img-label-t">Simpor Kennel</div>
+          <div class="about-img-label-s">FCI 3428 — Registrovani Uzgajivač</div>
+        </div>
+      </div>
+      <div class="about-img-deco"></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY GRID -->
+<section id="gallery">
+  <div class="gallery-wrap">
+    <div class="gallery-top">
+      <div>
+        <p class="eyebrow fade-up">Naš Svet</p>
+        <h2 class="section-h fade-up">U <em>Akciji</em></h2>
+      </div>
+      <a href="our-stars.html" class="btn-ghost fade-up" style="color:var(--warm-grey);border-color:var(--sand-mid)">Pogledaj Sve</a>
+    </div>
+    <div class="gallery-grid">
+      <div class="g-item"><img src="images/hero2.png" alt="Psi u trčanju"/><div class="g-item-overlay"></div></div>
+      <div class="g-item"><img src="images/trophies.png" alt="Trofeje"/><div class="g-item-overlay"></div></div>
+      <div class="g-item"><img src="images/building.png" alt="Simpor objekat"/><div class="g-item-overlay"></div></div>
+      <div class="g-item"><img src="images/hero1.png" alt="Trening"/><div class="g-item-overlay"></div></div>
+      <div class="g-item"><img src="images/family.png" alt="Porodica i pas"/><div class="g-item-overlay"></div></div>
+      <div class="g-item"><img src="images/indoor.png" alt="Unutrašnja arena"/><div class="g-item-overlay"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES PREVIEW -->
+<section id="services">
+  <div class="services-wrap">
+    <div class="services-head">
+      <p class="eyebrow fade-up">Šta Nudimo</p>
+      <h2 class="section-h fade-up">Profesionalne <em>Usluge</em></h2>
+    </div>
+    <div class="services-grid">
+      <div class="srv">
+        <div class="srv-num">01</div>
+        <div class="srv-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c49a2e" stroke-width="1.5" stroke-linecap="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <h3 class="srv-title">Trening Poslušnosti</h3>
+        <p class="srv-desc">Od osnova do naprednih komandi — prilagođeni program koji gradi čvrstu vezu između vas i vašeg psa, zasnovanu na poverenju i poštovanju.</p>
+        <ul class="srv-list">
+          <li>Individualni i grupni treninzi</li>
+          <li>Pozitivne metode nagrađivanja</li>
+          <li>Rešavanje problema u ponašanju</li>
+          <li>Certifikovani instruktori</li>
+        </ul>
+      </div>
+      <div class="srv">
+        <div class="srv-num">02</div>
+        <div class="srv-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c49a2e" stroke-width="1.5" stroke-linecap="round">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+        </div>
+        <h3 class="srv-title">IGP / IPO Sport</h3>
+        <p class="srv-desc">Profesionalna priprema za takmičenja — trening zaštite, traganja i poslušnosti. Naši šampioni osvajaju nagrade na nacionalnim i međunarodnim takmičenjima.</p>
+        <ul class="srv-list">
+          <li>IGP 1, 2, 3 priprema</li>
+          <li>Trening zaštite (Schutzhund)</li>
+          <li>Traganje i nosenje</li>
+          <li>Takmičarska kondicioniranja</li>
+        </ul>
+      </div>
+      <div class="srv">
+        <div class="srv-num">03</div>
+        <div class="srv-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c49a2e" stroke-width="1.5" stroke-linecap="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+        </div>
+        <h3 class="srv-title">Hotel &amp; Resort</h3>
+        <p class="srv-desc">Premium smeštaj za vaše ljubimce dok ste na putu. Individualna briga, svakodnevne aktivnosti i stalni nadzor stručnog osoblja.</p>
+        <ul class="srv-list">
+          <li>Prostrane individualne prostorije</li>
+          <li>Dnevne šetnje i igra</li>
+          <li>Veterinarska kontrola</li>
+          <li>Meradog premium ishrana</li>
+        </ul>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:64px" class="fade-up">
+      <a href="usluge.html" class="btn-fill">Sve Usluge</a>
+    </div>
+  </div>
+</section>
+
+<!-- PULL QUOTE -->
+<section id="pullquote">
+  <div class="pq-deco">"</div>
+  <blockquote class="pq-text fade-up">
+    "Svaki pas nosi u sebi potencijal za <em>veličinu</em> — naš zadatak je da mu pomognemo da ga otkrije."
+  </blockquote>
+  <p class="pq-author fade-up">— Simpor Dog Center, Est. 2008</p>
+  <div class="pq-sep fade-up"></div>
+</section>
+
+<!-- PHOTO GALLERY STRIP -->
+<section id="photo-gallery">
+  <div class="pg-header">
+    <div>
+      <p class="eyebrow fade-up">Galerija</p>
+      <h2 class="section-h fade-up"><span id="pgCurrent" style="color:var(--gold)">01</span> / <span style="color:var(--sand)">06</span></h2>
+    </div>
+    <div class="fade-up" style="text-align:right">
+      <p style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--stone)">Prevucite za više</p>
+    </div>
+  </div>
+  <div class="pg-strip-wrap" id="pgStripWrap">
+    <div id="pgStrip">
+      <div class="pg-thumb" data-idx="0" data-src="images/hero1.png" data-caption="Simpor trening sa 5 pasa">
+        <img src="images/hero1.png" alt="Trening"/>
+        <div class="pg-thumb-overlay"><div class="pg-zoom">⊕</div></div>
+      </div>
+      <div class="pg-thumb" data-idx="1" data-src="images/hero2.png" data-caption="Psi u slobodnom trku">
+        <img src="images/hero2.png" alt="Trčanje"/>
+        <div class="pg-thumb-overlay"><div class="pg-zoom">⊕</div></div>
+      </div>
+      <div class="pg-thumb" data-idx="2" data-src="images/trophies.png" data-caption="Šampion — 1. Mesto MM ČKNO 2021">
+        <img src="images/trophies.png" alt="Trofeje"/>
+        <div class="pg-thumb-overlay"><div class="pg-zoom">⊕</div></div>
+      </div>
+      <div class="pg-thumb" data-idx="3" data-src="images/family.png" data-caption="Nemački ovčar i porodica">
+        <img src="images/family.png" alt="Porodica"/>
+        <div class="pg-thumb-overlay"><div class="pg-zoom">⊕</div></div>
+      </div>
+      <div class="pg-thumb" data-idx="4" data-src="images/building.png" data-caption="Simpor Dog Center — Kragujevac">
+        <img src="images/building.png" alt="Objekat"/>
+        <div class="pg-thumb-overlay"><div class="pg-zoom">⊕</div></div>
+      </div>
+      <div class="pg-thumb" data-idx="5" data-src="images/black-gsd.png" data-caption="Crni nemački ovčar — Simpor">
+        <img src="images/black-gsd.png" alt="Crni ovčar"/>
+        <div class="pg-thumb-overlay"><div class="pg-zoom">⊕</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrap">
+    <div class="contact-info">
+      <p class="eyebrow fade-up">Pronađite Nas</p>
+      <h2 class="section-h fade-up">Kontaktirajte<br/><em>Simpor</em></h2>
+      <p class="contact-desc fade-up">Nalazimo se u blizini Kragujevca, u prirodnom okruženju savršenom za trening i odmor pasa. Slobodno nas kontaktirajte za sve informacije o treninzima, uzgoju ili hotelu.</p>
+      <div class="c-details fade-up">
+        <div class="c-item">
+          <div class="c-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c49a2e" stroke-width="1.5" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div class="c-item-body"><strong>Lokacija</strong><span>Kragujevac, Srbija — Simpor Dog Center</span></div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c49a2e" stroke-width="1.5" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6.17 6.17l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+          <div class="c-item-body"><strong>Telefon</strong><a href="tel:+381641234567">+381 64 123 45 67</a></div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c49a2e" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="#c49a2e" stroke="none"/></svg></div>
+          <div class="c-item-body"><strong>Instagram — Dog Center</strong><a href="https://www.instagram.com/simpor_dogcentar" target="_blank">@simpor_dogcentar</a></div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c49a2e" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="#c49a2e" stroke="none"/></svg></div>
+          <div class="c-item-body"><strong>Instagram — Dog Resort</strong><a href="https://www.instagram.com/simpor_dog_resort" target="_blank">@simpor_dog_resort</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="f-col">
+        <div class="f-brand-logo">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c49a2e" stroke-width="1.2" style="flex-shrink:0">
+            <ellipse cx="12" cy="16" rx="7" ry="5"/><circle cx="5" cy="9" r="2.2"/><circle cx="12" cy="6" r="2.2"/><circle cx="19" cy="9" r="2.2"/><circle cx="2.5" cy="13" r="1.8"/><circle cx="21.5" cy="13" r="1.8"/>
+          </svg>
+          SIMPOR <em>DOG CENTER</em>
+        </div>
+        <p class="f-desc">Profesionalni kennel i centar za trening pasa u Kragujevcu. FCI 3428 — nagrađivani uzgaj nemačkih ovčara od 2008.</p>
+        <div class="f-socials">
+          <a href="https://www.instagram.com/simpor_dogcentar" class="f-soc" aria-label="Instagram Dog Center" target="_blank">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="https://www.instagram.com/simpor_dog_resort" class="f-soc" aria-label="Instagram Dog Resort" target="_blank">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="f-col">
+        <div class="f-col-title">Navigacija</div>
+        <ul class="f-links">
+          <li><a href="index.html">Početna</a></li>
+          <li><a href="about.html">O Nama</a></li>
+          <li><a href="usluge.html">Usluge</a></li>
+          <li><a href="our-stars.html">Our Stars</a></li>
+          <li><a href="hotel-resort.html">Hotel &amp; Resort</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <div class="f-col-title">Usluge</div>
+        <ul class="f-links">
+          <li><a href="usluge.html">Trening Poslušnosti</a></li>
+          <li><a href="usluge.html">IGP / IPO Sport</a></li>
+          <li><a href="usluge.html">Puppy Training</a></li>
+          <li><a href="hotel-resort.html">Hotel za Pse</a></li>
+          <li><a href="usluge.html">Uzgoj</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <div class="f-col-title">Kontakt</div>
+        <ul class="f-links">
+          <li><a href="tel:+381641234567">+381 64 123 45 67</a></li>
+          <li><a href="https://www.instagram.com/simpor_dogcentar" target="_blank">@simpor_dogcentar</a></li>
+          <li><a href="https://www.instagram.com/simpor_dog_resort" target="_blank">@simpor_dog_resort</a></li>
+          <li><a href="#">Kragujevac, Srbija</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2024 Simpor Dog Center. Sva prava zadržana.</div>
+      <div>FCI 3428 · Kragujevac, Srbija</div>
+    </div>
+  </footer>
+</section>
+
+</body>
+</html>
+

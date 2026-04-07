@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Usluge Treniranja — Simpor Dog Center · Kragujevac</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<link rel="stylesheet" href="style.css"/>
+<script src="script.js" defer></script>
+<style>
+.process-section{padding:140px 0;background:var(--dark)}
+.process-wrap{max-width:1240px;margin:0 auto;padding:0 64px}
+.process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:80px;position:relative}
+.process-steps::before{content:"";position:absolute;top:36px;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,rgba(196,154,46,0.3),rgba(196,154,46,0.3),transparent);z-index:0}
+.ps-step{background:rgba(255,255,255,0.03);padding:44px 32px;position:relative;z-index:1;border-top:2px solid transparent;transition:border-color 0.4s,background 0.4s}
+.ps-step:hover{border-color:var(--gold);background:rgba(196,154,46,0.04)}
+.ps-n{font-family:"Cormorant Garamond",serif;font-size:52px;font-weight:300;color:var(--gold);opacity:0.3;line-height:1;margin-bottom:20px}
+.ps-title{font-family:"Cormorant Garamond",serif;font-size:20px;font-weight:400;color:rgba(255,255,255,0.9);margin-bottom:12px}
+.ps-desc{font-size:12px;color:rgba(255,255,255,0.4);line-height:1.8;font-weight:300}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:80px}
+.price-card{background:var(--white);padding:52px 40px;position:relative;overflow:hidden;transition:transform 0.3s}
+.price-card.featured{background:var(--dark)}
+.price-card:hover{transform:translateY(-4px);box-shadow:0 20px 60px rgba(14,11,9,0.1)}
+.price-badge{position:absolute;top:24px;right:24px;background:var(--gold);color:var(--dark);font-size:8px;letter-spacing:2px;text-transform:uppercase;padding:5px 12px;font-weight:600}
+.price-tier{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--stone);margin-bottom:16px}
+.price-card.featured .price-tier{color:rgba(255,255,255,0.4)}
+.price-title{font-family:"Cormorant Garamond",serif;font-size:32px;font-weight:300;color:var(--ink);margin-bottom:8px}
+.price-card.featured .price-title{color:#fff}
+.price-desc{font-size:13px;color:var(--warm-grey);line-height:1.8;font-weight:300;margin-bottom:32px}
+.price-card.featured .price-desc{color:rgba(255,255,255,0.5)}
+.price-includes{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:36px}
+.price-includes li{font-size:12px;color:var(--stone);display:flex;align-items:center;gap:10px}
+.price-card.featured .price-includes li{color:rgba(255,255,255,0.5)}
+.price-includes li::before{content:"";width:14px;height:1px;background:var(--gold);flex-shrink:0}
+.price-cta{display:block;text-align:center;padding:14px 32px;font-size:9px;letter-spacing:2.5px;text-transform:uppercase;font-weight:600;text-decoration:none;transition:all 0.35s;border:1px solid var(--ink);color:var(--ink);background:transparent}
+.price-card.featured .price-cta{border-color:var(--gold);color:var(--gold)}
+.price-cta:hover{background:var(--gold);border-color:var(--gold);color:var(--dark)}
+.faq-section{padding:140px 0;background:var(--cream)}
+.faq-wrap{max-width:860px;margin:0 auto;padding:0 64px}
+.faq-item{border-bottom:1px solid var(--sand);padding:28px 0;cursor:pointer}
+.faq-q{display:flex;justify-content:space-between;align-items:center}
+.faq-q h3{font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:400;color:var(--ink)}
+.faq-icon{width:32px;height:32px;border:1px solid var(--sand);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px;color:var(--gold);transition:all 0.3s;font-family:"Cormorant Garamond",serif}
+.faq-item.open .faq-icon{background:var(--gold);border-color:var(--gold);color:var(--dark)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height 0.45s ease,padding 0.3s}
+.faq-item.open .faq-a{max-height:300px;padding-top:18px}
+.faq-a p{font-size:14px;color:var(--warm-grey);line-height:1.85;font-weight:300}
+@media(max-width:768px){
+  .process-steps{grid-template-columns:1fr 1fr}
+  .pricing-grid{grid-template-columns:1fr}
+  .process-wrap{padding:0 24px}
+  .faq-wrap{padding:0 24px}
+}
+@media(max-width:480px){
+  .process-steps{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div id="loader">
+  <div class="loader-panel" id="loaderPanelTop"></div>
+  <div class="loader-logo" id="loaderLogo">
+    <svg width="52" height="52" viewBox="0 0 52 52" fill="none" id="loaderIcon">
+      <circle cx="26" cy="26" r="25" stroke="#c49a2e" stroke-width="1.2"/>
+      <ellipse cx="26" cy="30" rx="10" ry="8" fill="none" stroke="#c49a2e" stroke-width="1.2"/>
+      <circle cx="18" cy="20" r="3" fill="none" stroke="#c49a2e" stroke-width="1.2"/>
+      <circle cx="26" cy="17" r="3" fill="none" stroke="#c49a2e" stroke-width="1.2"/>
+      <circle cx="34" cy="20" r="3" fill="none" stroke="#c49a2e" stroke-width="1.2"/>
+      <circle cx="14" cy="27" r="2.5" fill="none" stroke="#c49a2e" stroke-width="1.2"/>
+      <circle cx="38" cy="27" r="2.5" fill="none" stroke="#c49a2e" stroke-width="1.2"/>
+    </svg>
+    <div>USLUGE <em>TRENIRANJA</em></div>
+    <div class="loader-line" id="loaderLine"></div>
+    <div class="loader-sub" id="loaderSub">Simpor Dog Center</div>
+  </div>
+</div>
+
+<a id="phoneFloat" href="tel:+381641234567" aria-label="Pozovite nas">
+  <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6.17 6.17l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+</a>
+
+<div class="mobile-overlay" id="mobileOverlay">
+  <button class="mobile-close" onclick="closeMobile()">×</button>
+  <a href="index.html" onclick="closeMobile()">Početna</a>
+  <a href="about.html" onclick="closeMobile()">O Nama</a>
+  <a href="usluge.html" onclick="closeMobile()">Usluge</a>
+  <a href="our-stars.html" onclick="closeMobile()">Our Stars</a>
+  <a href="hotel-resort.html" onclick="closeMobile()">Hotel &amp; Resort</a>
+</div>
+
+<div id="lightbox" onclick="closeLightbox(event)">
+  <div class="lb-img-wrap">
+    <img id="lbImg" src="" alt=""/>
+    <button class="lb-close" onclick="closeLightboxBtn()">×</button>
+    <button class="lb-prev" onclick="lbNav(-1)">&#8592;</button>
+    <button class="lb-next" onclick="lbNav(1)">&#8594;</button>
+    <div class="lb-info" id="lbInfo"></div>
+  </div>
+</div>
+
+<nav id="nav">
+  <a class="nav-logo" href="index.html">
+    <div class="nav-logo-mark">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c49a2e" stroke-width="1.5">
+        <ellipse cx="12" cy="16" rx="7" ry="5"/><circle cx="5" cy="9" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="19" cy="9" r="2"/><circle cx="2.5" cy="13" r="1.5"/><circle cx="21.5" cy="13" r="1.5"/>
+      </svg>
+    </div>
+    SIMPOR
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Početna</a></li>
+    <li><a href="about.html">O Nama</a></li>
+    <li><a href="usluge.html" class="active">Usluge</a></li>
+    <li><a href="our-stars.html">Our Stars</a></li>
+    <li><a href="hotel-resort.html">Hotel &amp; Resort</a></li>
+  </ul>
+  <a href="index.html#contact" class="nav-book">Kontaktirajte Nas</a>
+  <button class="hamburger" onclick="toggleMobile()" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <img class="page-hero-bg" src="images/hero2.png" alt="Usluge Treniranja" id="heroBg" style="filter:brightness(0.5)"/>
+  <div class="page-hero-tint"></div>
+  <div class="page-hero-content">
+    <p class="page-hero-eyebrow fade-up">Profesionalni Trening</p>
+    <h1 class="page-hero-h fade-up">Usluge <em>Treniranja</em></h1>
+    <p class="page-hero-sub fade-up">Od početnika do šampiona — prilagođeni programi za svakog psa i svakog vlasnika.</p>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item">Poslušnost <span class="marquee-dot"></span></span>
+    <span class="marquee-item">IGP / IPO <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Puppy Training <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Zaštita <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Traganje <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Korektivni Trening <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Simpor Dog Center <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Kragujevac, Srbija <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Poslušnost <span class="marquee-dot"></span></span>
+    <span class="marquee-item">IGP / IPO <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Puppy Training <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Zaštita <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Traganje <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Korektivni Trening <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Simpor Dog Center <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Kragujevac, Srbija <span class="marquee-dot"></span></span>
+  </div>
+</div>
+
+<!-- MAIN SERVICES -->
+<section id="services" style="padding-top:120px">
+  <div class="services-wrap">
+    <div class="services-head">
+      <p class="eyebrow fade-up">Naše Usluge</p>
+      <h2 class="section-h fade-up">Sve što vašem<br/>psu <em>treba</em></h2>
+    </div>
+    <div class="services-grid" style="margin-top:0">
+      <div class="srv">
+        <div class="srv-num">01</div>
+        <div class="srv-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c49a2e" stroke-width="1.5" stroke-linecap="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <h3 class="srv-title">Trening Poslušnosti</h3>
+        <p class="srv-desc">Osnove i napredne komande za svakodnevni život. Prilagođeni program koji gradi čvrstu vezu između vас i vašeg psa.</p>
+        <ul class="srv-list">
+          <li>Sedanje, ležanje, čekanje, dolazak</li>
+          <li>Hod na povodcu bez vučenja</li>
+          <li>Rešavanje neželjenog ponašanja</li>
+          <li>Individualni i grupni termini</li>
+          <li>Certifikat o završetku</li>
+        </ul>
+      </div>
+      <div class="srv">
+        <div class="srv-num">02</div>
+        <div class="srv-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c49a2e" stroke-width="1.5" stroke-linecap="round">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+        </div>
+        <h3 class="srv-title">IGP / IPO Sport</h3>
+        <p class="srv-desc">Profesionalna takmičarska priprema — trening zaštite, traganja i napredne poslušnosti prema FCI standardima.</p>
+        <ul class="srv-list">
+          <li>IGP 1, 2 i 3 priprema</li>
+          <li>Schutzhund — trening zaštite</li>
+          <li>Nosenje i traganje (Fährte)</li>
+          <li>Napredna poslušnost (Unterordnung)</li>
+          <li>Priprema za zvanična takmičenja</li>
+        </ul>
+      </div>
+      <div class="srv">
+        <div class="srv-num">03</div>
+        <div class="srv-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c49a2e" stroke-width="1.5" stroke-linecap="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+        </div>
+        <h3 class="srv-title">Puppy Training</h3>
+        <p class="srv-desc">Rani start je ključ uspeha. Program socijalizacije i osnovnog treninga za štence koji postavlja zdrave temelje za ceo život.</p>
+        <ul class="srv-list">
+          <li>Socijalizacija (4–16 nedelja)</li>
+          <li>Osnove kućnog vaspitanja</li>
+          <li>Navikavanje na različite stimuluse</li>
+          <li>Pozitivne metode pojačanja</li>
+          <li>Savetovanje roditelja-vlasnika</li>
+        </ul>
+      </div>
+      <div class="srv">
+        <div class="srv-num">04</div>
+        <div class="srv-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c49a2e" stroke-width="1.5" stroke-linecap="round">
+            <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+        </div>
+        <h3 class="srv-title">Korektivni Trening</h3>
+        <p class="srv-desc">Stručna dijagnoza i korekcija specifičnih problema u ponašanju — od agresivnosti do anksioznosti i destruktivnog ponašanja.</p>
+        <ul class="srv-list">
+          <li>Procena ponašanja psa</li>
+          <li>Korekcija agresivnosti</li>
+          <li>Razdvojenosna anksioznost</li>
+          <li>Pretjerano lajanje i skakanje</li>
+          <li>Individualni plan rehabilitacije</li>
+        </ul>
+      </div>
+      <div class="srv">
+        <div class="srv-num">05</div>
+        <div class="srv-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c49a2e" stroke-width="1.5" stroke-linecap="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          </svg>
+        </div>
+        <h3 class="srv-title">Uzgoj — Kennel</h3>
+        <p class="srv-desc">FCI registrovani kennel 3428 — specijalizovani uzgaj nemačkih ovčara sa dugogodišnjim iskustvom i nagrađivanim linejama.</p>
+        <ul class="srv-list">
+          <li>FCI sertifikovani štenci</li>
+          <li>Zdravstvena garancija roditelja</li>
+          <li>HD/ED testovani psi</li>
+          <li>IPO sertifikovani preci</li>
+          <li>Stalna podrška novim vlasnicima</li>
+        </ul>
+      </div>
+      <div class="srv">
+        <div class="srv-num">06</div>
+        <div class="srv-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c49a2e" stroke-width="1.5" stroke-linecap="round">
+            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+          </svg>
+        </div>
+        <h3 class="srv-title">Board &amp; Train</h3>
+        <p class="srv-desc">Vaš pas ostaje kod nas na intenzivnom treningu. Profesionalni pristup 24/7 — najbrži put do željenih rezultata.</p>
+        <ul class="srv-list">
+          <li>Intenzivni program (2–4 nedelje)</li>
+          <li>Svakodnevni izveštaji</li>
+          <li>Video progress praćenje</li>
+          <li>Uključen smeštaj i ishrana</li>
+          <li>Follow-up sesije sa vlasnikom</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process-section">
+  <div class="process-wrap">
+    <p class="eyebrow fade-up" style="color:rgba(196,154,46,0.8)">Kako Radimo</p>
+    <h2 class="section-h fade-up" style="color:#fff">Naš <em>Proces</em></h2>
+    <div class="process-steps">
+      <div class="ps-step fade-up">
+        <div class="ps-n">01</div>
+        <h3 class="ps-title">Konsultacija</h3>
+        <p class="ps-desc">Besplatan razgovor o vašem psu, njegovim potrebama i vašim ciljevima. Procena karaktera i nivoa treninga.</p>
+      </div>
+      <div class="ps-step fade-up">
+        <div class="ps-n">02</div>
+        <h3 class="ps-title">Individualni Plan</h3>
+        <p class="ps-desc">Kreiramo prilagođeni plan treninga baziran na karakteru psa, starosti i ciljevima vlasnika.</p>
+      </div>
+      <div class="ps-step fade-up">
+        <div class="ps-n">03</div>
+        <h3 class="ps-title">Trening</h3>
+        <p class="ps-desc">Redovni treninzi sa stručnim instruktorima. Pozitivne metode, konzistentnost i strpljenje su ključ.</p>
+      </div>
+      <div class="ps-step fade-up">
+        <div class="ps-n">04</div>
+        <h3 class="ps-title">Rezultati</h3>
+        <p class="ps-desc">Praćenje napretka i prilagođavanje programa. Radujemo se zajedno svakom uspehu vašeg psa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section style="padding:140px 0;background:var(--warm-white)">
+  <div class="services-wrap" style="padding-bottom:0">
+    <div class="services-head">
+      <p class="eyebrow fade-up">Paketi</p>
+      <h2 class="section-h fade-up">Izaberite pravi <em>paket</em></h2>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card fade-up">
+        <div class="price-tier">Starter</div>
+        <h3 class="price-title">Osnovi</h3>
+        <p class="price-desc">Savršeno za pse koji tek počinju ili vlasnike koji žele naučiti osnove. Idealno za kućne ljubimce.</p>
+        <ul class="price-includes">
+          <li>8 grupnih sesija (1h svaka)</li>
+          <li>Osnove poslušnosti</li>
+          <li>Socijalizacija</li>
+          <li>Priručnik za kući</li>
+        </ul>
+        <a href="index.html#contact" class="price-cta">Prijavite Se</a>
+      </div>
+      <div class="price-card featured fade-up">
+        <div class="price-badge">Najpopularnije</div>
+        <div class="price-tier">Advanced</div>
+        <h3 class="price-title">Profesionalni</h3>
+        <p class="price-desc">Za ozbiljne vlasnike i pse sa potencijalom. Napredne komande i priprema za takmičenja.</p>
+        <ul class="price-includes">
+          <li>12 individualnih sesija (1.5h)</li>
+          <li>Napredna poslušnost</li>
+          <li>IGP priprema (nivo 1)</li>
+          <li>Mesečni progress report</li>
+          <li>Video materijali za kući</li>
+        </ul>
+        <a href="index.html#contact" class="price-cta">Prijavite Se</a>
+      </div>
+      <div class="price-card fade-up">
+        <div class="price-tier">Elite</div>
+        <h3 class="price-title">Šampionski</h3>
+        <p class="price-desc">Kompletan program za buduće šampione. Intenzivna priprema za IGP/IPO takmičenja na najvišem nivou.</p>
+        <ul class="price-includes">
+          <li>Board &amp; Train (3 nedelje)</li>
+          <li>IGP 1/2/3 puna priprema</li>
+          <li>Zaštita, traganje, poslušnost</li>
+          <li>Takmičarski nastup</li>
+          <li>Doživotna follow-up podrška</li>
+        </ul>
+        <a href="index.html#contact" class="price-cta">Prijavite Se</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="faq-wrap">
+    <p class="eyebrow fade-up">FAQ</p>
+    <h2 class="section-h fade-up">Česta <em>Pitanja</em></h2>
+    <div style="margin-top:60px">
+      <div class="faq-item fade-up" onclick="toggleFaq(this)">
+        <div class="faq-q">
+          <h3>Koliko stara mora biti štene da počne trening?</h3>
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-a">
+          <p>Socijalizacija može početi već od 4 nedelje starosti. Formalni trening preporučujemo od 3 meseca. Što ranije počnete, to bolje — ali nikada nije kasno da počnete!</p>
+        </div>
+      </div>
+      <div class="faq-item fade-up" onclick="toggleFaq(this)">
+        <div class="faq-q">
+          <h3>Da li radite sa svim rasama?</h3>
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-a">
+          <p>Da, radimo sa svim rasama. Specijalizovani smo za nemačke ovčare i malinoa, ali naše metode su efikasne za sve rase. Svaki pas je individua i tretiramo ga kao takvog.</p>
+        </div>
+      </div>
+      <div class="faq-item fade-up" onclick="toggleFaq(this)">
+        <div class="faq-q">
+          <h3>Koliko dugo traje trening?</h3>
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-a">
+          <p>Zavisi od programa i ciljeva. Osnove se savladavaju za 6–8 nedelja. IGP priprema traje 3–6 meseci. Board & Train intenzivni program traje 2–4 nedelje. Trening je kontinuiran proces koji nagrađuje konzistentnost.</p>
+        </div>
+      </div>
+      <div class="faq-item fade-up" onclick="toggleFaq(this)">
+        <div class="faq-q">
+          <h3>Da li vlasnik prisustvuje treningu?</h3>
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-a">
+          <p>Za individualne i grupne programe, prisustvo vlasnika je poželjno i često obavezno — jer cilj je da naučite i vi, ne samo pas. Za Board & Train programe pas ostaje kod nas, ali redovno šaljemo izveštaje i video materijale.</p>
+        </div>
+      </div>
+      <div class="faq-item fade-up" onclick="toggleFaq(this)">
+        <div class="faq-q">
+          <h3>Koje metode treninga koristite?</h3>
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-a">
+          <p>Isključivo pozitivno pojačanje i naučno dokazane metode. Ne koristimo kazne niti negativne metode. Verujemo da se psi najbolje uče kroz nagradu, igru i poverenje u trenera.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="pullquote">
+  <div class="pq-deco">🐾</div>
+  <blockquote class="pq-text fade-up">
+    "Svaki trening je investicija u <em>celoživotno</em> partnerstvo između vas i vašeg psa."
+  </blockquote>
+  <p class="pq-author fade-up">— Simpor Dog Center</p>
+  <div class="pq-sep fade-up"></div>
+  <div style="margin-top:48px" class="fade-up">
+    <a href="index.html#contact" class="btn-fill">Zakažite Konsultaciju</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="f-col">
+      <div class="f-brand-logo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c49a2e" stroke-width="1.2" style="flex-shrink:0">
+          <ellipse cx="12" cy="16" rx="7" ry="5"/><circle cx="5" cy="9" r="2.2"/><circle cx="12" cy="6" r="2.2"/><circle cx="19" cy="9" r="2.2"/><circle cx="2.5" cy="13" r="1.8"/><circle cx="21.5" cy="13" r="1.8"/>
+        </svg>
+        SIMPOR <em>DOG CENTER</em>
+      </div>
+      <p class="f-desc">Profesionalni kennel i centar za trening pasa u Kragujevcu. FCI 3428 — nagrađivani uzgaj nemačkih ovčara od 2008.</p>
+      <div class="f-socials">
+        <a href="https://www.instagram.com/simpor_dogcentar" class="f-soc" target="_blank" aria-label="Instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="https://www.instagram.com/simpor_dog_resort" class="f-soc" target="_blank" aria-label="Instagram Resort">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="f-col">
+      <div class="f-col-title">Navigacija</div>
+      <ul class="f-links">
+        <li><a href="index.html">Početna</a></li>
+        <li><a href="about.html">O Nama</a></li>
+        <li><a href="usluge.html">Usluge</a></li>
+        <li><a href="our-stars.html">Our Stars</a></li>
+        <li><a href="hotel-resort.html">Hotel &amp; Resort</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <div class="f-col-title">Usluge</div>
+      <ul class="f-links">
+        <li><a href="usluge.html">Trening Poslušnosti</a></li>
+        <li><a href="usluge.html">IGP / IPO Sport</a></li>
+        <li><a href="usluge.html">Puppy Training</a></li>
+        <li><a href="hotel-resort.html">Hotel za Pse</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <div class="f-col-title">Kontakt</div>
+      <ul class="f-links">
+        <li><a href="tel:+381641234567">+381 64 123 45 67</a></li>
+        <li><a href="https://www.instagram.com/simpor_dogcentar" target="_blank">@simpor_dogcentar</a></li>
+        <li><a href="https://www.instagram.com/simpor_dog_resort" target="_blank">@simpor_dog_resort</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2024 Simpor Dog Center. Sva prava zadržana.</div>
+    <div>FCI 3428 · Kragujevac, Srbija</div>
+  </div>
+</footer>
+
+<script>
+function toggleFaq(item) {
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+</script>
+</body>
+</html>
+
